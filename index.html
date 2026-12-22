@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   <style>
     :root {
       --bg-base: #05070e;
@@ -35,28 +36,75 @@
       background-size: 48px 48px;
     }
     .glass-nav {
-      background: rgba(5, 7, 14, 0.78);
+      background: rgba(5, 7, 14, 0.8);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
     }
     .bento-card {
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 24, 0.92) 100%);
+      position: relative;
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 24, 0.94) 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
     }
     .bento-card:hover {
-      border-color: rgba(245, 158, 11, 0.4);
-      transform: translateY(-3px);
-      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 32px -12px rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.42);
+      transform: translateY(-4px);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.85), 0 0 34px -12px rgba(245, 158, 11, 0.18);
     }
     .text-gradient-gold {
       background: linear-gradient(135deg, #ffffff 0%, #fde68a 45%, #f59e0b 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
+    /* Animación reveal al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Marquee continuo de tecnologías */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+    .tech-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 1.15rem;
+      border-radius: 1rem;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .tech-chip:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 158, 11, 0.45);
+      background: rgba(30, 41, 59, 0.85);
+    }
+    .exp-filter-btn.active {
+      background-color: #fbbf24;
+      color: #020617;
+      border-color: #fbbf24;
+    }
   </style>
 </head>
 <body class="min-h-screen overflow-x-hidden selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Barra de progreso de lectura -->
+  <div id="scroll-progress" class="fixed top-0 left-0 h-[2px] bg-gradient-to-r from-amber-400 via-orange-400 to-sky-400 z-[60] transition-all duration-75" style="width: 0%"></div>
 
   <!-- NAVBAR EJECUTIVO RESPONSIVE -->
   <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/[0.07]">
@@ -131,7 +179,7 @@
           </h1>
 
           <p class="text-slate-300/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
-            Soy <strong class="text-white font-semibold">Reinaldo Pérez Navas</strong>, desarrollador Full Stack en Barranquilla. Construyo aplicaciones con <strong class="text-white font-semibold">React, TypeScript, Python y PostgreSQL / Supabase</strong>: desde sistemas clínicos y mesas de ayuda hasta tiendas con pedidos por WhatsApp.
+            Soy <strong class="text-white font-semibold">Reinaldo Pérez Navas</strong>, desarrollador Full Stack en Barranquilla. Construyo aplicaciones con <strong class="text-white font-semibold">Java, React, TypeScript, Python y PostgreSQL / Supabase</strong>: desde sistemas clínicos y mesas de ayuda hasta tiendas con pedidos por WhatsApp.
           </p>
 
           <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-3 pt-1">
@@ -181,7 +229,7 @@
               <div class="px-6 pb-6 pt-2 space-y-4">
                 <div>
                   <h2 class="font-display text-xl font-bold text-white leading-tight">Reinaldo De Jesús Pérez Navas</h2>
-                  <p class="text-xs font-mono-code text-amber-400 mt-1">Full Stack Developer • Supabase • AI Systems</p>
+                  <p class="text-xs font-mono-code text-amber-400 mt-1">Full Stack • Java • React • Python • Supabase</p>
                 </div>
 
                 <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-slate-400">
@@ -202,6 +250,61 @@
           </div>
         </div>
 
+      </div>
+    </div>
+  </section>
+
+  <!-- CINTA DINÁMICA DE TECNOLOGÍAS CON LOGOS OFICIALES -->
+  <section id="tecnologias" class="py-12 border-b border-white/[0.06] bg-[#060914] overflow-hidden">
+    <div class="max-w-7xl mx-auto px-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <span class="font-mono-code text-[11px] uppercase tracking-[0.22em] text-amber-400">Stack Técnico</span>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-white mt-0.5">Tecnologías con las que trabajo</h2>
+      </div>
+      <span class="text-xs text-slate-400">Backend, Frontend, Bases de Datos e IA</span>
+    </div>
+
+    <!-- Marquee infinito suave -->
+    <div class="relative overflow-hidden py-2">
+      <div class="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 bg-gradient-to-r from-[#060914] to-transparent z-10"></div>
+      <div class="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 bg-gradient-to-l from-[#060914] to-transparent z-10"></div>
+
+      <div class="marquee-track gap-3.5 px-3">
+        <!-- Set 1 -->
+        <div class="tech-chip"><i class="devicon-java-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Java</span></div>
+        <div class="tech-chip"><i class="devicon-spring-original colored text-2xl"></i><span class="text-xs font-bold text-white">Spring Boot</span></div>
+        <div class="tech-chip"><i class="devicon-javascript-plain colored text-2xl"></i><span class="text-xs font-bold text-white">JavaScript</span></div>
+        <div class="tech-chip"><i class="devicon-typescript-plain colored text-2xl"></i><span class="text-xs font-bold text-white">TypeScript</span></div>
+        <div class="tech-chip"><i class="devicon-react-original colored text-2xl"></i><span class="text-xs font-bold text-white">React</span></div>
+        <div class="tech-chip"><i class="devicon-nodejs-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Node.js</span></div>
+        <div class="tech-chip"><i class="devicon-python-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Python</span></div>
+        <div class="tech-chip"><i class="devicon-fastapi-plain colored text-2xl"></i><span class="text-xs font-bold text-white">FastAPI</span></div>
+        <div class="tech-chip"><i class="devicon-flask-original text-white text-2xl"></i><span class="text-xs font-bold text-white">Flask</span></div>
+        <div class="tech-chip"><i class="devicon-postgresql-plain colored text-2xl"></i><span class="text-xs font-bold text-white">PostgreSQL</span></div>
+        <div class="tech-chip"><i class="devicon-supabase-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Supabase</span></div>
+        <div class="tech-chip"><i class="devicon-tailwindcss-original colored text-2xl"></i><span class="text-xs font-bold text-white">Tailwind CSS</span></div>
+        <div class="tech-chip"><i class="devicon-html5-plain colored text-2xl"></i><span class="text-xs font-bold text-white">HTML5</span></div>
+        <div class="tech-chip"><i class="devicon-css3-plain colored text-2xl"></i><span class="text-xs font-bold text-white">CSS3</span></div>
+        <div class="tech-chip"><i class="devicon-docker-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Docker</span></div>
+        <div class="tech-chip"><i class="devicon-git-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Git &amp; GitHub</span></div>
+
+        <!-- Set 2 (duplicado para loop perfecto) -->
+        <div class="tech-chip"><i class="devicon-java-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Java</span></div>
+        <div class="tech-chip"><i class="devicon-spring-original colored text-2xl"></i><span class="text-xs font-bold text-white">Spring Boot</span></div>
+        <div class="tech-chip"><i class="devicon-javascript-plain colored text-2xl"></i><span class="text-xs font-bold text-white">JavaScript</span></div>
+        <div class="tech-chip"><i class="devicon-typescript-plain colored text-2xl"></i><span class="text-xs font-bold text-white">TypeScript</span></div>
+        <div class="tech-chip"><i class="devicon-react-original colored text-2xl"></i><span class="text-xs font-bold text-white">React</span></div>
+        <div class="tech-chip"><i class="devicon-nodejs-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Node.js</span></div>
+        <div class="tech-chip"><i class="devicon-python-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Python</span></div>
+        <div class="tech-chip"><i class="devicon-fastapi-plain colored text-2xl"></i><span class="text-xs font-bold text-white">FastAPI</span></div>
+        <div class="tech-chip"><i class="devicon-flask-original text-white text-2xl"></i><span class="text-xs font-bold text-white">Flask</span></div>
+        <div class="tech-chip"><i class="devicon-postgresql-plain colored text-2xl"></i><span class="text-xs font-bold text-white">PostgreSQL</span></div>
+        <div class="tech-chip"><i class="devicon-supabase-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Supabase</span></div>
+        <div class="tech-chip"><i class="devicon-tailwindcss-original colored text-2xl"></i><span class="text-xs font-bold text-white">Tailwind CSS</span></div>
+        <div class="tech-chip"><i class="devicon-html5-plain colored text-2xl"></i><span class="text-xs font-bold text-white">HTML5</span></div>
+        <div class="tech-chip"><i class="devicon-css3-plain colored text-2xl"></i><span class="text-xs font-bold text-white">CSS3</span></div>
+        <div class="tech-chip"><i class="devicon-docker-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Docker</span></div>
+        <div class="tech-chip"><i class="devicon-git-plain colored text-2xl"></i><span class="text-xs font-bold text-white">Git &amp; GitHub</span></div>
       </div>
     </div>
   </section>
@@ -333,21 +436,27 @@
   <!-- EXPERIENCIA & SISTEMAS DESARROLLADOS (DESDE GITHUB) -->
   <section id="experiencia" class="py-24 border-t border-white/[0.06] bg-[#060912]">
     <div class="max-w-6xl mx-auto px-5 space-y-14">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
         <div class="space-y-3 max-w-2xl">
           <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-amber-400">Experiencia &amp; Sistemas Corporativos</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
             Sistemas desarrollados en salud, IA, soporte IT y educación.
           </h2>
         </div>
-        <p class="text-slate-400 text-sm max-w-md">
-          Arquitecturas reales construidas con TypeScript, React, Python, FastAPI, PostgreSQL y automatización multicanal.
-        </p>
+
+        <!-- Filtros interactivos de experiencia -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-exp-filter="all" class="exp-filter-btn active px-3.5 py-1.5 rounded-full text-xs font-bold border border-white/15 bg-white/[0.04] text-slate-300 transition">Todos</button>
+          <button type="button" data-exp-filter="salud" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white transition">Salud</button>
+          <button type="button" data-exp-filter="ia" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white transition">IA &amp; Datos</button>
+          <button type="button" data-exp-filter="it" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white transition">Soporte IT</button>
+          <button type="button" data-exp-filter="web" class="exp-filter-btn px-3.5 py-1.5 rounded-full text-xs font-bold border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white transition">Finanzas &amp; Edu</button>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div id="experience-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- 1. Costa Connect -->
-        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <article data-exp-cat="salud" class="exp-card reveal bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono-code uppercase">Sector Salud • Privado</span>
@@ -366,7 +475,7 @@
         </article>
 
         <!-- 2. SIFEC -->
-        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <article data-exp-cat="salud" class="exp-card reveal bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-300 text-[10px] font-mono-code uppercase">Facturación Clínica • Privado</span>
@@ -385,7 +494,7 @@
         </article>
 
         <!-- 3. AIRE-E Monitor -->
-        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <article data-exp-cat="ia" class="exp-card reveal bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[10px] font-mono-code uppercase">IA &amp; Visión Artificial</span>
@@ -404,7 +513,7 @@
         </article>
 
         <!-- 4. Helpdesk App -->
-        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <article data-exp-cat="it" class="exp-card reveal bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-purple-500/10 border border-purple-500/30 text-purple-300 text-[10px] font-mono-code uppercase">Mesa de Ayuda IT • Privado</span>
@@ -423,7 +532,7 @@
         </article>
 
         <!-- 5. UniSalamanca Digital -->
-        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <article data-exp-cat="web" class="exp-card reveal bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-sky-500/10 border border-sky-500/30 text-sky-300 text-[10px] font-mono-code uppercase">EdTech • PWA</span>
@@ -442,7 +551,7 @@
         </article>
 
         <!-- 6. Agora Finance -->
-        <article class="bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+        <article data-exp-cat="web" class="exp-card reveal bento-card rounded-3xl p-6 flex flex-col justify-between gap-5">
           <div class="space-y-3">
             <div class="flex items-center justify-between gap-2">
               <span class="px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300 text-[10px] font-mono-code uppercase">Finanzas</span>
@@ -513,13 +622,13 @@
           <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-amber-400">Proceso de Trabajo</span>
           <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Cómo trabajo cada proyecto</h2>
         </div>
-        <div class="flex flex-wrap gap-2 text-[11px] font-mono-code text-slate-400">
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">React &amp; TypeScript</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Python &amp; FastAPI</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Node.js</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">PostgreSQL / Supabase</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">OpenCV / OCR / LLMs</span>
-          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Vercel</span>
+        <div class="flex flex-wrap gap-2 text-[11px] font-mono-code text-slate-300">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"><i class="devicon-java-plain colored text-sm"></i> Java / Spring</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"><i class="devicon-react-original colored text-sm"></i> React &amp; TS</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"><i class="devicon-python-plain colored text-sm"></i> Python / FastAPI</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"><i class="devicon-nodejs-plain colored text-sm"></i> Node.js</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"><i class="devicon-postgresql-plain colored text-sm"></i> PostgreSQL</span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]"><i class="devicon-supabase-plain colored text-sm"></i> Supabase</span>
         </div>
       </div>
 
@@ -580,6 +689,7 @@
   </footer>
 
   <script>
+    // Menú móvil
     const menuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (menuBtn && mobileMenu) {
@@ -596,6 +706,48 @@
         });
       });
     }
+
+    // Barra de progreso de scroll
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+      if (!progressBar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      progressBar.style.width = pct + '%';
+    }, { passive: true });
+
+    // Animación reveal al entrar en pantalla
+    const revealEls = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      revealEls.forEach(el => obs.observe(el));
+    } else {
+      revealEls.forEach(el => el.classList.add('visible'));
+    }
+
+    // Filtros interactivos de experiencia
+    const filterBtns = document.querySelectorAll('[data-exp-filter]');
+    const expCards = document.querySelectorAll('.exp-card');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.expFilter;
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        expCards.forEach(card => {
+          const show = target === 'all' || card.dataset.expCat === target;
+          card.classList.toggle('hidden', !show);
+          if (show) card.classList.add('visible');
+        });
+      });
+    });
   </script>
 </body>
 </html>
