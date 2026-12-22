@@ -1,6 +1,6 @@
 /**
- * App de Pedidos a Domicilio estilo Rappi / DiDi Food
- * Fotos HD reales, ofertas relámpago, barra de envío gratis, adiciones y checkout directo a WhatsApp.
+ * Catálogo Web de Pedidos a Domicilio con Carrito y WhatsApp
+ * @author Reinaldo De Jesús Pérez Navas
  */
 
 const PRESETS = {
@@ -456,7 +456,7 @@ function refreshCartUI() {
     box.classList.add('hidden');
   }
 
-  // Barra flotante del carrito
+  // Barra flotante del carrito (móvil/tablet)
   const bar = document.getElementById('floating-cart-bar');
   if (count === 0) {
     bar.classList.add('hidden');
@@ -464,6 +464,51 @@ function refreshCartUI() {
     bar.classList.remove('hidden');
     document.getElementById('cart-count-pill').textContent = count;
     document.getElementById('cart-total-bar').textContent = formatCOP(total);
+  }
+
+  // Sidebar de carrito en escritorio (lg+)
+  const dBadge = document.getElementById('desktop-cart-badge');
+  const dEmpty = document.getElementById('desktop-cart-empty');
+  const dFilled = document.getElementById('desktop-cart-filled');
+  const dItems = document.getElementById('desktop-cart-items');
+  if (dBadge && dEmpty && dFilled && dItems) {
+    dBadge.textContent = `${count} ${count === 1 ? 'ítem' : 'ítems'}`;
+    if (count === 0) {
+      dEmpty.classList.remove('hidden');
+      dFilled.classList.add('hidden');
+    } else {
+      dEmpty.classList.add('hidden');
+      dFilled.classList.remove('hidden');
+      dItems.innerHTML = cart.map((item, idx) => `
+        <div class="flex items-center justify-between gap-2.5 bg-slate-50 border border-slate-200/70 rounded-2xl p-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <img src="${item.img}" alt="${item.name}" class="w-10 h-10 rounded-xl object-cover shrink-0" />
+            <div class="min-w-0">
+              <div class="text-xs font-extrabold text-slate-900 truncate">${item.name}</div>
+              <div class="text-[11px] font-black text-brand">${formatCOP(item.unitPrice * item.qty)}</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" data-ddec="${idx}" class="w-6 h-6 rounded-md bg-white border border-slate-200 text-slate-700 text-xs font-black">-</button>
+            <span class="w-4 text-center text-xs font-black text-slate-900">${item.qty}</span>
+            <button type="button" data-dinc="${idx}" class="w-6 h-6 rounded-md bg-brand text-white text-xs font-black">+</button>
+          </div>
+        </div>
+      `).join('');
+      dItems.querySelectorAll('[data-ddec]').forEach(b => b.addEventListener('click', () => {
+        const i = Number(b.dataset.ddec);
+        cart[i].qty -= 1;
+        if (cart[i].qty <= 0) cart.splice(i, 1);
+        refreshCartUI();
+      }));
+      dItems.querySelectorAll('[data-dinc]').forEach(b => b.addEventListener('click', () => {
+        const i = Number(b.dataset.dinc);
+        cart[i].qty += 1;
+        refreshCartUI();
+      }));
+      document.getElementById('desktop-subtotal').textContent = formatCOP(subtotal);
+      document.getElementById('desktop-total').textContent = formatCOP(total);
+    }
   }
 
   renderProducts();
@@ -636,6 +681,13 @@ document.getElementById('btn-open-cart').addEventListener('click', () => {
   renderCartModal();
   document.getElementById('cart-modal').classList.remove('hidden');
 });
+const desktopCheckoutBtn = document.getElementById('btn-desktop-checkout');
+if (desktopCheckoutBtn) {
+  desktopCheckoutBtn.addEventListener('click', () => {
+    renderCartModal();
+    document.getElementById('cart-modal').classList.remove('hidden');
+  });
+}
 document.getElementById('btn-close-cart').addEventListener('click', () => {
   document.getElementById('cart-modal').classList.add('hidden');
 });
