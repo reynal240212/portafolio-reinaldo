@@ -3,196 +3,310 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Reinaldo Pérez Navas | Desarrollador Web Full Stack, IA &amp; WhatsApp</title>
-  <meta name="description" content="Portafolio de Reinaldo De Jesús Pérez Navas — Desarrollador Web Full Stack en Barranquilla, Colombia. Apps web, catálogos WhatsApp, paneles con Supabase e Inteligencia Artificial." />
-  <meta property="og:title" content="Reinaldo Pérez Navas | Desarrollador Web Full Stack &amp; IA" />
-  <meta property="og:description" content="Diseño y desarrollo páginas web profesionales, catálogos con carrito a WhatsApp, sistemas con Supabase y soluciones con IA." />
+  <title>Reinaldo Pérez Navas — Ingeniería Web Full Stack, IA &amp; Automatización</title>
+  <meta name="description" content="Reinaldo De Jesús Pérez Navas: Arquitectura web Full Stack, sistemas administrativos en Supabase/PostgreSQL, Inteligencia Artificial y flujos de venta por WhatsApp." />
+  <meta property="og:title" content="Reinaldo Pérez Navas — Ingeniería Web Full Stack &amp; IA" />
+  <meta property="og:description" content="Arquitectura web, IA y automatización que convierten procesos en ingresos. Proyectos reales en producción." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
+    :root {
+      --bg-base: #05070e;
+      --surface: #0b101d;
+    }
     body {
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      background-color: #060913;
+      background-color: var(--bg-base);
       color: #f8fafc;
     }
-    .glass {
-      background: rgba(15, 23, 42, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+    .font-display {
+      font-family: 'Space Grotesk', system-ui, sans-serif;
     }
-    .glow-gold {
-      box-shadow: 0 0 40px rgba(245, 158, 11, 0.18);
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .bg-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .glass-nav {
+      background: rgba(5, 7, 14, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .bento-card {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.72) 0%, rgba(9, 13, 24, 0.92) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .bento-card:hover {
+      border-color: rgba(245, 158, 11, 0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 32px -12px rgba(245, 158, 11, 0.16);
+    }
+    .text-gradient-gold {
+      background: linear-gradient(135deg, #ffffff 0%, #fde68a 45%, #f59e0b 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
-<body class="min-h-screen overflow-x-hidden selection:bg-amber-500/30">
+<body class="min-h-screen overflow-x-hidden selection:bg-amber-500/30 selection:text-amber-200">
 
-  <!-- NAVBAR -->
-  <header class="fixed top-0 inset-x-0 z-50 glass border-b border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#inicio" class="flex items-center gap-2.5 font-extrabold tracking-tight text-white">
-        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center text-sm font-black">RP</span>
-        <span class="text-sm sm:text-base">Reinaldo <span class="text-amber-400">Dev</span></span>
+  <!-- NAVBAR EJECUTIVO -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-nav border-b border-white/[0.07]">
+    <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-white text-slate-950 flex items-center justify-center font-display font-bold text-sm tracking-tighter group-hover:bg-amber-400 transition-colors">
+          RP
+        </div>
+        <div class="leading-none">
+          <span class="block text-sm font-bold text-white tracking-tight">Reinaldo Pérez</span>
+          <span class="block text-[10px] font-mono-code text-slate-400 uppercase tracking-widest mt-0.5">Full Stack &amp; AI</span>
+        </div>
       </a>
 
-      <nav class="hidden md:flex items-center gap-7 text-xs font-bold uppercase tracking-wider text-slate-300">
-        <a href="#proyectos" class="hover:text-amber-400 transition">Proyectos</a>
-        <a href="#servicios" class="hover:text-amber-400 transition">Servicios</a>
-        <a href="#stack" class="hover:text-amber-400 transition">Tecnologías</a>
-        <a href="catalogo/" class="text-amber-400 hover:text-amber-300 transition flex items-center gap-1.5">
-          <i class="fas fa-store"></i> Demo Catálogo
+      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold text-slate-300">
+        <a href="#proyectos" class="hover:text-white transition">Casos de Éxito</a>
+        <a href="#soluciones" class="hover:text-white transition">Soluciones</a>
+        <a href="#proceso" class="hover:text-white transition">Metodología</a>
+        <a href="catalogo/" class="px-3 py-1.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 hover:bg-amber-500/20 transition font-bold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span> Demo En Vivo
         </a>
       </nav>
 
-      <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20vi%20tu%20portafolio%20y%20quiero%20cotizar%20un%20proyecto" target="_blank" rel="noopener noreferrer"
-        class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95">
-        <i class="fab fa-whatsapp text-base"></i>
-        <span>Cotizar Hoy</span>
+      <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20vi%20tu%20portafolio%20y%20quiero%20conversar%20sobre%20un%20proyecto" target="_blank" rel="noopener noreferrer"
+        class="px-4 py-2 rounded-xl bg-white hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-2 transition-all active:scale-95 shadow-lg shadow-white/5">
+        <span>Agendar Proyecto</span>
+        <i class="fas fa-arrow-right text-[10px]"></i>
       </a>
     </div>
   </header>
 
-  <!-- HERO -->
-  <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden">
+  <!-- HERO DE ALTO IMPACTO -->
+  <section id="inicio" class="relative pt-28 pb-20 sm:pt-36 sm:pb-24 bg-grid-pattern border-b border-white/[0.06] overflow-hidden">
+    <!-- Iluminación cenital sutil -->
     <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute -top-32 -left-32 w-96 h-96 bg-amber-500/15 rounded-full blur-[130px]"></div>
-      <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-600/15 rounded-full blur-[130px]"></div>
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[760px] h-[420px] bg-amber-500/[0.11] rounded-full blur-[140px]"></div>
+      <div class="absolute bottom-0 right-0 w-[420px] h-[420px] bg-blue-600/[0.09] rounded-full blur-[140px]"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#05070e]/40 to-[#05070e]"></div>
     </div>
 
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Info -->
-        <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            Disponible para proyectos freelance • Barranquilla, Colombia
+    <div class="max-w-6xl mx-auto px-5 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+        <!-- Columna Editorial (7 cols) -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-[11px] font-mono-code text-slate-300 tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]"></span>
+            Disponible para proyectos • Remoto &amp; Colombia
           </div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
-            Hola, soy <span class="text-amber-400">Reinaldo Pérez</span>.<br />
-            Creo apps web, IA y <span class="text-emerald-400">catálogos WhatsApp</span>.
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.65rem] font-bold tracking-[-0.03em] leading-[1.04] text-white">
+            Arquitectura web, IA y automatización que <span class="text-gradient-gold">convierten procesos en ingresos.</span>
           </h1>
 
-          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Desarrollador Web Full Stack enfocado en soluciones rápidas, modernas y listas para producir ingresos: desde <strong>catálogos digitales con pedidos a WhatsApp</strong> hasta <strong>sistemas administrativos con Supabase, PDFs e Inteligencia Artificial</strong>.
+          <p class="text-slate-300/90 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0">
+            Soy <strong class="text-white font-semibold">Reinaldo Pérez Navas</strong>, desarrollador Full Stack. Diseño y llevo a producción plataformas administrativas con <strong class="text-white font-semibold">Supabase &amp; PostgreSQL</strong>, asistentes con Inteligencia Artificial y flujos comerciales en <strong class="text-white font-semibold">WhatsApp</strong> con estándares de velocidad y diseño listos para escalar.
           </p>
 
-          <div class="flex flex-wrap justify-center lg:justify-start gap-3.5 pt-2">
-            <a href="catalogo/" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center gap-2.5 shadow-xl shadow-amber-500/20 transition hover:scale-[1.02]">
-              <i class="fas fa-bolt"></i> Probar Demo Catálogo WhatsApp
+          <div class="flex flex-wrap justify-center lg:justify-start gap-3.5 pt-1">
+            <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20quiero%20cotizar%20un%20desarrollo%20web%20o%20automatizaci%C3%B3n" target="_blank" rel="noopener noreferrer"
+              class="px-7 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center gap-2.5 shadow-[0_12px_36px_-8px_rgba(245,158,11,0.45)] transition hover:-translate-y-0.5">
+              <i class="fab fa-whatsapp text-lg"></i>
+              <span>Cotizar mi Proyecto</span>
             </a>
-            <a href="#proyectos" class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm flex items-center gap-2 transition">
-              <i class="fas fa-folder-open text-amber-400"></i> Ver Mis Proyectos
+            <a href="#proyectos"
+              class="px-7 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/15 text-white font-bold text-sm flex items-center gap-2.5 transition">
+              <span>Explorar Casos Reales</span>
+              <i class="fas fa-arrow-down text-xs text-amber-400"></i>
             </a>
           </div>
 
-          <!-- Links rápidos -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-5 pt-3 text-xs font-bold text-slate-400">
-            <a href="https://github.com/reynal240212" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5">
-              <i class="fab fa-github text-base text-slate-200"></i> GitHub
-            </a>
-            <a href="https://www.workana.com/freelancer/ddd07b5cb4b3c7c7104f4bd7fd1acb79" target="_blank" rel="noopener noreferrer" class="hover:text-white transition flex items-center gap-1.5">
-              <i class="fas fa-briefcase text-amber-400"></i> Perfil Workana
-            </a>
-            <a href="https://wa.me/573246656083" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-400 transition flex items-center gap-1.5">
-              <i class="fab fa-whatsapp text-base text-emerald-400"></i> +57 324 665 6083
-            </a>
+          <!-- Métricas de autoridad -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 max-w-2xl mx-auto lg:mx-0">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+              <div class="font-display text-2xl font-bold text-white leading-none">3+ años</div>
+              <div class="text-[11px] text-slate-400 mt-1.5 font-medium">Software en producción</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+              <div class="font-display text-2xl font-bold text-amber-400 leading-none">&lt; 48h</div>
+              <div class="text-[11px] text-slate-400 mt-1.5 font-medium">Primer prototipo en vivo</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+              <div class="font-display text-2xl font-bold text-emerald-400 leading-none">24/7</div>
+              <div class="text-[11px] text-slate-400 mt-1.5 font-medium">Flujos IA &amp; WhatsApp</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/[0.07] p-3.5 text-left">
+              <div class="font-display text-2xl font-bold text-sky-400 leading-none">100%</div>
+              <div class="text-[11px] text-slate-400 mt-1.5 font-medium">Cloud &amp; Mobile-First</div>
+            </div>
           </div>
         </div>
 
-        <!-- Foto de Perfil -->
+        <!-- Columna Retrato Profesional (5 cols) -->
         <div class="lg:col-span-5 flex justify-center">
-          <div class="relative max-w-sm w-full">
-            <div class="absolute -inset-2 bg-gradient-to-tr from-amber-500/40 via-blue-500/20 to-emerald-500/30 rounded-[2.2rem] blur-2xl opacity-75"></div>
-            <div class="relative rounded-[2rem] overflow-hidden border-2 border-white/15 bg-slate-900 shadow-2xl">
-              <img src="assets/reinaldo.jpg" alt="Reinaldo De Jesús Pérez Navas" class="w-full aspect-square object-cover" />
-              <div class="p-4 bg-slate-950/90 border-t border-white/10 flex items-center justify-between">
-                <div>
-                  <div class="text-sm font-extrabold text-white">Reinaldo De Jesús Pérez Navas</div>
-                  <div class="text-[11px] font-semibold text-amber-400">Full Stack • Supabase • IA • WhatsApp</div>
+          <div class="relative max-w-[370px] w-full">
+            <div class="absolute -inset-px rounded-[2rem] bg-gradient-to-b from-amber-400/40 via-white/10 to-transparent blur-[1px]"></div>
+            <div class="relative rounded-[2rem] overflow-hidden bg-[#0b101d] border border-white/10 shadow-2xl">
+              <div class="relative">
+                <img src="assets/reinaldo.jpg" alt="Reinaldo De Jesús Pérez Navas — Ingeniero Full Stack" class="w-full aspect-[4/4.3] object-cover object-top" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0b101d] via-transparent to-transparent"></div>
+                <div class="absolute top-4 right-4 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-[10px] font-mono-code text-emerald-400 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ONLINE
                 </div>
-                <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-extrabold uppercase">
-                  +3 años
-                </span>
+              </div>
+
+              <div class="px-6 pb-6 pt-2 space-y-4">
+                <div>
+                  <h2 class="font-display text-xl font-bold text-white leading-tight">Reinaldo De Jesús Pérez Navas</h2>
+                  <p class="text-xs font-mono-code text-amber-400 mt-1">Full Stack Developer • Supabase • AI Systems</p>
+                </div>
+
+                <div class="flex items-center justify-between pt-3 border-t border-white/10 text-xs text-slate-400">
+                  <span class="flex items-center gap-1.5">
+                    <i class="fas fa-location-dot text-amber-400"></i> Barranquilla, CO
+                  </span>
+                  <div class="flex items-center gap-3">
+                    <a href="https://github.com/reynal240212" target="_blank" rel="noopener noreferrer" class="hover:text-white transition" title="GitHub">
+                      <i class="fab fa-github text-base"></i>
+                    </a>
+                    <a href="https://www.workana.com/freelancer/ddd07b5cb4b3c7c7104f4bd7fd1acb79" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition font-bold text-[11px] uppercase tracking-wider" title="Perfil Workana">
+                      Workana ↗
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+
       </div>
     </div>
   </section>
 
-  <!-- PROYECTOS DESTACADOS -->
-  <section id="proyectos" class="py-20 border-t border-white/10 bg-slate-950/50">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
-      <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Portafolio Real en Producción</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Proyectos &amp; Demos Interactivas</h2>
-        <p class="text-slate-400 text-sm sm:text-base">Soluciones reales funcionando en línea, listas para probar desde el celular o computador.</p>
+  <!-- CASOS DE ÉXITO / BENTO SHOWCASE -->
+  <section id="proyectos" class="py-24 relative">
+    <div class="max-w-6xl mx-auto px-5 space-y-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-amber-400">01 // Casos en Producción</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold tracking-tight text-white">
+            Productos reales, desplegados y funcionando hoy.
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md">
+          No muestro maquetas estáticas: cada proyecto está en línea con arquitectura real, listo para auditar y probar.
+        </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Proyecto 1: Catálogo WhatsApp -->
-        <article class="rounded-3xl bg-slate-900/80 border border-amber-500/30 p-6 sm:p-8 flex flex-col justify-between gap-6 glow-gold hover:-translate-y-1 transition duration-300">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-extrabold uppercase">
-                🛒 Demo en Vivo • Listo Hoy
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Caso Principal 1: DIBA FBC (7 cols) -->
+        <article class="lg:col-span-7 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-8">
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-400/30 text-blue-300 text-[11px] font-mono-code uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span> Producción • 2023 – Hoy
               </span>
-              <span class="text-xs font-bold text-slate-400">2026</span>
+              <span class="text-xs font-mono-code text-slate-500">Full Stack + Biometría IA</span>
             </div>
-            <h3 class="text-2xl font-extrabold text-white">Catálogo Digital Express + Pedidos por WhatsApp</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              Aplicación web mobile-first para restaurantes, comidas rápidas, tiendas y cafeterías. Incluye <strong>3 rubros demo con 1 clic</strong>, buscador, carrito con cálculo de domicilio, checkout estructurado a WhatsApp y <strong>editor integrado</strong> para personalizar el negocio en 1 minuto.
-            </p>
-            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-amber-300">JavaScript ES6</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-sky-300">Tailwind CSS</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-emerald-300">WhatsApp API Link</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">LocalStorage</span>
+
+            <div class="space-y-3">
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-white leading-tight">
+                Ecosistema Digital &amp; Centro de Mando — DIBA FBC
+              </h3>
+              <p class="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Plataforma deportiva y administrativa end-to-end que reemplazó el control manual por un sistema cloud en tiempo real. Gestiona deportistas, roles de acceso, documentación legal, finanzas, convocatorias y toma de asistencia con reconocimiento facial.
+              </p>
+            </div>
+
+            <!-- Highlights técnicos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
+                <i class="fas fa-database text-emerald-400 mt-0.5"></i>
+                <div>
+                  <strong class="text-white block">Supabase + PostgreSQL</strong>
+                  <span class="text-slate-400">Google OAuth, roles y Storage documental.</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
+                <i class="fas fa-brain text-amber-400 mt-0.5"></i>
+                <div>
+                  <strong class="text-white block">IA Aplicada (Groq + face-api.js)</strong>
+                  <span class="text-slate-400">Asistente 24/7 y asistencia biométrica.</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
+                <i class="fas fa-file-pdf text-rose-400 mt-0.5"></i>
+                <div>
+                  <strong class="text-white block">Reportes PDF &amp; Excel</strong>
+                  <span class="text-slate-400">Planillas a doble cara y boletas con jsPDF/XLSX.</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-start gap-3">
+                <i class="fas fa-bolt text-sky-400 mt-0.5"></i>
+                <div>
+                  <strong class="text-white block">CI/CD en Vercel</strong>
+                  <span class="text-slate-400">Caché diferenciada, PWA y Push Notifications.</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="flex flex-wrap gap-3 pt-4 border-t border-white/10">
-            <a href="catalogo/" class="flex-1 py-3 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider text-center transition">
-              <i class="fas fa-external-link-alt mr-1.5"></i> Abrir Demo en Vivo
+          <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-white/[0.08]">
+            <a href="https://diba-fbc.vercel.app" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl bg-white hover:bg-amber-400 text-slate-950 font-extrabold text-xs uppercase tracking-wider flex items-center gap-2 transition">
+              <span>Ver Plataforma en Vivo</span>
+              <i class="fas fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
-            <a href="https://github.com/reynal240212/catalogo-whatsapp-express" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider transition">
-              <i class="fab fa-github mr-1"></i> Código
+            <a href="https://github.com/reynal240212/DIBA-FBC" target="_blank" rel="noopener noreferrer"
+              class="px-5 py-3 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-slate-200 font-bold text-xs uppercase tracking-wider flex items-center gap-2 transition">
+              <i class="fab fa-github"></i> Repositorio
             </a>
           </div>
         </article>
 
-        <!-- Proyecto 2: DIBA FBC -->
-        <article class="rounded-3xl bg-slate-900/80 border border-white/10 hover:border-blue-500/40 p-6 sm:p-8 flex flex-col justify-between gap-6 hover:-translate-y-1 transition duration-300">
-          <div class="space-y-4">
+        <!-- Caso Principal 2: Catálogo WhatsApp (5 cols) -->
+        <article class="lg:col-span-5 bento-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between gap-8 border-amber-500/25">
+          <div class="space-y-5">
             <div class="flex items-center justify-between gap-2">
-              <span class="px-3 py-1 rounded-full bg-blue-500/15 border border-blue-500/30 text-blue-300 text-[11px] font-extrabold uppercase">
-                ⚽ Sistema Full Stack en Producción
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-400/30 text-emerald-400 text-[11px] font-mono-code uppercase">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Demo Interactiva
               </span>
-              <span class="text-xs font-bold text-slate-400">2023 – Actualidad</span>
+              <span class="text-xs font-mono-code text-slate-500">E-Commerce Ligero</span>
             </div>
-            <h3 class="text-2xl font-extrabold text-white">Plataforma Web Integral &amp; Panel Admin — DIBA FBC</h3>
-            <p class="text-slate-300 text-sm leading-relaxed">
-              Sistema completo para club deportivo en Barranquilla. Portal público + centro de mando administrativo con <strong>Google OAuth y roles en Supabase/PostgreSQL</strong>, gestión documental cloud, <strong>asistencia biométrica con IA (face-api.js)</strong>, generación de planillas PDF/Excel, notificaciones push y asistente IA con Groq.
-            </p>
-            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-emerald-300">Supabase / PostgreSQL</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-amber-300">IA (Groq + face-api.js)</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-sky-300">jsPDF / XLSX</span>
-              <span class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-slate-300">Vercel CI/CD</span>
+
+            <div class="space-y-3">
+              <h3 class="font-display text-2xl font-bold text-white leading-tight">
+                Catálogo Digital Express con Checkout a WhatsApp
+              </h3>
+              <p class="text-slate-300 text-sm leading-relaxed">
+                Motor comercial ultraligero pensado para que restaurantes y tiendas vendan directo sin pagar comisiones de intermediarios. Incluye 3 rubros configurables, carrito con cálculo de domicilio y <strong>editor en vivo</strong> para personalizar marca y productos al instante.
+              </p>
             </div>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 pt-1">
+              <li class="flex items-center gap-2.5"><i class="fas fa-check text-amber-400"></i> Cero comisiones por pedido ni mensualidades</li>
+              <li class="flex items-center gap-2.5"><i class="fas fa-check text-amber-400"></i> Pedido estructurado automático a WhatsApp</li>
+              <li class="flex items-center gap-2.5"><i class="fas fa-check text-amber-400"></i> Modo personalización en vivo en 60 segundos</li>
+              <li class="flex items-center gap-2.5"><i class="fas fa-check text-amber-400"></i> Carga instantánea en celulares de gama media</li>
+            </ul>
           </div>
 
-          <div class="flex flex-wrap gap-3 pt-4 border-t border-white/10">
-            <a href="https://diba-fbc.vercel.app" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-extrabold text-xs uppercase tracking-wider text-center transition">
-              <i class="fas fa-globe mr-1.5"></i> Ver Sitio Oficial
+          <div class="flex flex-wrap items-center gap-3 pt-5 border-t border-white/[0.08]">
+            <a href="catalogo/"
+              class="flex-1 py-3 px-5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs uppercase tracking-wider text-center flex items-center justify-center gap-2 transition">
+              <span>Probar Demo Ahora</span>
+              <i class="fas fa-arrow-right text-[10px]"></i>
             </a>
-            <a href="https://github.com/reynal240212/DIBA-FBC" target="_blank" rel="noopener noreferrer" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/15 border border-white/10 text-white font-bold text-xs uppercase tracking-wider transition">
-              <i class="fab fa-github mr-1"></i> Código
+            <a href="https://github.com/reynal240212/catalogo-whatsapp-express" target="_blank" rel="noopener noreferrer"
+              class="py-3 px-4 rounded-xl bg-white/[0.05] hover:bg-white/[0.12] border border-white/10 text-slate-200 font-bold text-xs transition" title="Ver código en GitHub">
+              <i class="fab fa-github"></i>
             </a>
           </div>
         </article>
@@ -200,81 +314,119 @@
     </div>
   </section>
 
-  <!-- SERVICIOS -->
-  <section id="servicios" class="py-20 border-t border-white/10">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 space-y-12">
+  <!-- SOLUCIONES ORIENTADAS A NEGOCIO -->
+  <section id="soluciones" class="py-24 border-t border-white/[0.06] bg-[#070b15]">
+    <div class="max-w-6xl mx-auto px-5 space-y-14">
       <div class="text-center max-w-2xl mx-auto space-y-3">
-        <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Servicios Freelance</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-white">¿Cómo puedo ayudar a tu negocio?</h2>
+        <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-amber-400">02 // Soluciones Especializadas</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ingeniería enfocada en retorno real</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="rounded-3xl bg-slate-900/70 border border-white/10 p-6 space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-xl">
-            <i class="fas fa-store"></i>
+        <div class="bento-card rounded-3xl p-7 space-y-4">
+          <div class="w-11 h-11 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-400 flex items-center justify-center text-lg">
+            <i class="fas fa-bolt"></i>
           </div>
-          <h3 class="text-lg font-extrabold text-white">Catálogo Digital + WhatsApp</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Menú o tienda interactiva para restaurantes y comercios con carrito y envío de pedidos directo a tu WhatsApp, sin comisiones mensuales.
+          <h3 class="font-display text-xl font-bold text-white">Landing Pages &amp; Catálogos de Venta</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Interfaces de alta conversión optimizadas para móvil con carrito y cierre directo por WhatsApp. Ideales para negocios que necesitan vender desde la primera semana.
           </p>
-          <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20me%20interesa%20un%20Cat%C3%A1logo%20Digital%20con%20WhatsApp" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-400 hover:text-amber-300">
-            Solicitar cotización <i class="fas fa-arrow-right"></i>
-          </a>
         </div>
 
-        <div class="rounded-3xl bg-slate-900/70 border border-white/10 p-6 space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-xl">
-            <i class="fas fa-layer-group"></i>
+        <div class="bento-card rounded-3xl p-7 space-y-4">
+          <div class="w-11 h-11 rounded-2xl bg-blue-500/15 border border-blue-500/30 text-blue-400 flex items-center justify-center text-lg">
+            <i class="fas fa-server"></i>
           </div>
-          <h3 class="text-lg font-extrabold text-white">Webs y Paneles con Supabase</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Landing pages de alto impacto y sistemas administrativos a medida con login, roles, reportes PDF/Excel y base de datos en la nube.
+          <h3 class="font-display text-xl font-bold text-white">Sistemas Web &amp; Dashboards Cloud</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Paneles administrativos a medida sobre Supabase y PostgreSQL: autenticación por roles, control de clientes/pagos, gestión documental y exportación automática en PDF y Excel.
           </p>
-          <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20necesito%20una%20p%C3%A1gina%20web%20o%20sistema%20con%20Supabase" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-blue-400 hover:text-blue-300">
-            Solicitar cotización <i class="fas fa-arrow-right"></i>
-          </a>
         </div>
 
-        <div class="rounded-3xl bg-slate-900/70 border border-white/10 p-6 space-y-4">
-          <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl">
-            <i class="fas fa-robot"></i>
+        <div class="bento-card rounded-3xl p-7 space-y-4">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-lg">
+            <i class="fas fa-microchip"></i>
           </div>
-          <h3 class="text-lg font-extrabold text-white">Chatbots IA &amp; Automatización</h3>
-          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-            Asistentes virtuales con Inteligencia Artificial para responder clientes 24/7, conectar APIs y automatizar flujos en WhatsApp.
+          <h3 class="font-display text-xl font-bold text-white">Agentes de IA &amp; Automatización</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Integración de modelos de lenguaje (LLMs), bots de atención al cliente 24/7, webhooks y automatizaciones en WhatsApp para eliminar tareas operativas repetitivas.
           </p>
-          <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20quiero%20cotizar%20un%20Chatbot%20con%20IA%20o%20automatizaci%C3%B3n" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 hover:text-emerald-300">
-            Solicitar cotización <i class="fas fa-arrow-right"></i>
-          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- STACK -->
-  <section id="stack" class="py-16 border-t border-white/10 bg-slate-950/60">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center space-y-6">
-      <span class="text-xs font-extrabold uppercase tracking-[0.25em] text-amber-400">Stack Tecnológico</span>
-      <div class="flex flex-wrap justify-center gap-2.5 max-w-3xl mx-auto text-xs font-bold">
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">JavaScript (ES6+)</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">HTML5 &amp; CSS3</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">Tailwind CSS</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">Node.js</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">PostgreSQL &amp; Supabase</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">APIs REST &amp; Webhooks</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">IA / LLMs (Groq)</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">Automatización WhatsApp</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">Vercel &amp; Render</span>
-        <span class="px-4 py-2 rounded-xl bg-slate-900 border border-white/10">Git &amp; GitHub</span>
+  <!-- METODOLOGÍA DE TRABAJO (3 PASOS) -->
+  <section id="proceso" class="py-24 border-t border-white/[0.06]">
+    <div class="max-w-6xl mx-auto px-5 space-y-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div class="space-y-3">
+          <span class="font-mono-code text-xs uppercase tracking-[0.22em] text-amber-400">03 // Metodología</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">Ejecución clara, sin sorpresas</h2>
+        </div>
+        <div class="flex flex-wrap gap-2 text-[11px] font-mono-code text-slate-400">
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">JavaScript ES6+</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Node.js</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Supabase / SQL</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Tailwind</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">LLMs / APIs</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/[0.04] border border-white/[0.08]">Vercel</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="rounded-3xl bg-white/[0.02] border border-white/[0.07] p-7 space-y-3">
+          <span class="font-mono-code text-xs font-bold text-amber-400">PASO 01</span>
+          <h3 class="font-display text-lg font-bold text-white">Diagnóstico &amp; Alcance</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Definimos objetivos, flujo de usuarios, arquitectura técnica y entregables concretos con fecha y presupuesto cerrados.</p>
+        </div>
+        <div class="rounded-3xl bg-white/[0.02] border border-white/[0.07] p-7 space-y-3">
+          <span class="font-mono-code text-xs font-bold text-amber-400">PASO 02</span>
+          <h3 class="font-display text-lg font-bold text-white">Desarrollo con Demo en Vivo</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Construcción ágil con enlace de pruebas desde los primeros días para validar cada pantalla desde tu celular o PC.</p>
+        </div>
+        <div class="rounded-3xl bg-white/[0.02] border border-white/[0.07] p-7 space-y-3">
+          <span class="font-mono-code text-xs font-bold text-amber-400">PASO 03</span>
+          <h3 class="font-display text-lg font-bold text-white">Producción &amp; Acompañamiento</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">Despliegue optimizado en la nube, configuración de dominio/SSL y entrega limpia lista para operar desde el día uno.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="py-20 px-5">
+    <div class="max-w-5xl mx-auto rounded-[2rem] bg-gradient-to-br from-slate-900 via-[#0d1526] to-slate-950 border border-amber-500/30 p-8 sm:p-14 text-center space-y-6 relative overflow-hidden">
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-amber-500/20 rounded-full blur-[90px] pointer-events-none"></div>
+      <span class="font-mono-code text-xs uppercase tracking-[0.25em] text-amber-400 relative z-10">¿Listo para lanzar?</span>
+      <h2 class="font-display text-3xl sm:text-5xl font-bold text-white max-w-2xl mx-auto leading-tight relative z-10">
+        Construyamos tu próxima plataforma o canal de ventas.
+      </h2>
+      <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto relative z-10">
+        Escríbeme directo por WhatsApp con tu idea o necesidad y te respondo hoy mismo con una propuesta clara.
+      </p>
+      <div class="flex flex-wrap justify-center gap-4 pt-2 relative z-10">
+        <a href="https://wa.me/573246656083?text=Hola%20Reinaldo,%20quiero%20iniciar%20un%20proyecto%20contigo" target="_blank" rel="noopener noreferrer"
+          class="px-8 py-4 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm flex items-center gap-2.5 shadow-xl shadow-amber-500/25 transition hover:-translate-y-0.5">
+          <i class="fab fa-whatsapp text-lg"></i> Hablar por WhatsApp
+        </a>
+        <a href="https://www.workana.com/freelancer/ddd07b5cb4b3c7c7104f4bd7fd1acb79" target="_blank" rel="noopener noreferrer"
+          class="px-7 py-4 rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-white font-bold text-sm flex items-center gap-2 transition">
+          <i class="fas fa-briefcase text-amber-400"></i> Ver Perfil en Workana
+        </a>
       </div>
     </div>
   </section>
 
   <!-- FOOTER -->
-  <footer class="py-10 border-t border-white/10 text-center text-xs text-slate-500">
-    <div class="max-w-6xl mx-auto px-4 space-y-2">
-      <p class="font-bold text-slate-300">Reinaldo De Jesús Pérez Navas • Desarrollador Web Full Stack</p>
-      <p>Barranquilla, Colombia • © 2026</p>
+  <footer class="py-10 border-t border-white/[0.06] text-xs text-slate-500">
+    <div class="max-w-6xl mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-slate-300">© 2026 Reinaldo De Jesús Pérez Navas — Barranquilla, Colombia</p>
+      <div class="flex items-center gap-5 font-semibold">
+        <a href="https://github.com/reynal240212" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">GitHub</a>
+        <a href="https://www.workana.com/freelancer/ddd07b5cb4b3c7c7104f4bd7fd1acb79" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">Workana</a>
+        <a href="catalogo/" class="hover:text-amber-400 transition">Demo Catálogo</a>
+      </div>
     </div>
   </footer>
 </body>
